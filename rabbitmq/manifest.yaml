@@ -27,7 +27,12 @@ spec:
       containers: 
       - name: rabbitmq
         image: rabbitmq:3
-        imagePullPolicy: Always #nginx:alpine-perl  #deployment can handle the changes in image and automatically creates new pods and delete old pods - if you a simple pod then you made changes in configuration then if you delete that old pod it generates the new pod with new config.
+        imagePullPolicy: Always 
+        env:
+        - name: RABBITMQ_DEFAULT_USER
+          value: roboshop
+        - name: RABBITMQ_DEFAULT_PASS
+          value: roboshop123
         readinessProbe:
           tcpSocket:
             port: 5672
