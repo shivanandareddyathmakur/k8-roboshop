@@ -26,7 +26,8 @@ spec:
     spec:
       containers: 
       - name: catalogue
-        image: shivan25s/catalogue:v1 #nginx:alpine-perl  #deployment can handle the changes in image and automatically creates new pods and delete old pods - if you a simple pod then you made changes in configuration then if you delete that old pod it generates the new pod with new config.
+        image: shivan25s/catalogue:v1
+        imagePullPolicy: Always #nginx:alpine-perl  #deployment can handle the changes in image and automatically creates new pods and delete old pods - if you a simple pod then you made changes in configuration then if you delete that old pod it generates the new pod with new config.
         readinessProbe:
           tcpSocket:
             port: 8080
