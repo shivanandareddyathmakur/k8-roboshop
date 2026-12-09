@@ -52,9 +52,9 @@ kind: Service
 metadata:
   name: frontend
   namespace: roboshop
-spec:  
+spec:
+  type: LoadBalancer
   selector:
-    type: LoadBalancer
     project: roboshop
     component: frontend
     tier: frontend
